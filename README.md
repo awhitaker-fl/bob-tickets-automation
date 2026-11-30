@@ -9,7 +9,7 @@ The scenario books one concert ticket in a single unattended pass: pick a concer
 ## Prerequisites
 
 - [Git](https://git-scm.com/)
-- macOS or Linux with zsh or bash. For Windows or other shells, see the [fnm shell setup](https://github.com/Schniz/fnm#shell-setup).
+- macOS or Linux with zsh or bash, or Windows with PowerShell
 - [Homebrew](https://brew.sh/) on macOS (optional, used to install fnm)
 
 ## Setup
@@ -19,13 +19,14 @@ The scenario books one concert ticket in a single unattended pass: pick a concer
    ```sh
    brew install fnm                                  # macOS
    curl -fsSL https://fnm.vercel.app/install | bash  # or macOS / Linux
+   winget install Schniz.fnm                         # Windows (PowerShell)
    ```
 
-2. **Set up your shell** by adding this line to `~/.zshrc` (or `~/.bashrc` with `--shell bash`), then open a new terminal:
+2. **Set up your shell**, then open a new terminal:
 
-   ```sh
-   eval "$(fnm env --use-on-cd --shell zsh)"
-   ```
+   - zsh: add `eval "$(fnm env --use-on-cd --shell zsh)"` to `~/.zshrc`
+   - bash: add `eval "$(fnm env --use-on-cd --shell bash)"` to `~/.bashrc`
+   - PowerShell: add `fnm env --use-on-cd --shell powershell | Out-String | Invoke-Expression` to your profile (run `notepad $PROFILE`, creating the file if prompted)
 
 3. **Clone the repository**:
 
@@ -71,6 +72,8 @@ pnpm test
 | `pnpm trace reports/traces/<scenario>.zip` | Open a run's trace, grouped by Given/When/Then step          |
 | `pnpm typecheck`                           | Type checks the project with tsc                             |
 | `pnpm format`                              | Formats the project with Prettier                            |
+
+On Windows PowerShell, set the variables first instead, e.g. `$env:HEADED=1; pnpm test` (clear with `Remove-Item Env:HEADED`).
 
 The console shows each step with the queue start position, the chosen seat and the booking reference. An HTML report is written to `reports/cucumber-report.html`, with a full-page screenshot attached if a scenario fails. Every scenario also records a Playwright trace in `reports/traces/`.
 

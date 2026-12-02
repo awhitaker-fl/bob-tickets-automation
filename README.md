@@ -162,7 +162,7 @@ Claude also created the majority of the building blocks for the `src/support` fo
 
 - **Debugging:** the first loader choice (`tsx` via Cucumber's `loader` option) failed on Node 24 (`tsx must be loaded with --import`). Rather than work around it with `NODE_OPTIONS`, the transpiler was dropped in favour of Node's native type stripping, which meant rewriting constructor parameter properties and adding `erasableSyntaxOnly`.
 
-- **Changed / rejected:** Claude initially opted for a 60 sec hard wait on the queue time. I opted to change this to 5 minutes as a rare just in case measure, however I also added a console warn for 30 seconds on queue time, meaning whoever is reading the report can see that a run completed successfully, but the queue time was longer than expected and may need some attention.
+- **Changed / rejected:** Claude initially opted for a 60 sec timeout on the queue time. I opted to change this to 5 minutes as a rare just in case measure, however I also added a console warn for 30 seconds on queue time, meaning whoever is reading the report can see that a run completed successfully, but the queue time was longer than expected and may need some attention.
 
 I also made modified cucumber/playwright script options. This included:
 
